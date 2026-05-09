@@ -1,4 +1,4 @@
-from youtube import extract_video_id
+from youtube import extract_video_id, open_youtube_video
 
 
 def main():
@@ -6,10 +6,13 @@ def main():
 
     video_id = extract_video_id(url)
 
-    if video_id:
-        print(f"Video ID: {video_id}")
-    else:
+    if not video_id:
         print("Invalid YouTube URL")
+        return
+
+    print(f"Video ID: {video_id}")
+
+    open_youtube_video(url)
 
 
 if __name__ == "__main__":
